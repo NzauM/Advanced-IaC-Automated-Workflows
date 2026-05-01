@@ -65,6 +65,21 @@ All Lambda executions are logged to CloudWatch Logs, where you can monitor:
 
 The logs show the greeting message retrieved from SSM Parameter Store during each execution.
 
+## CDK Pipeline
+
+This project includes a fully automated CI/CD pipeline built with AWS CDK Pipelines:
+
+![Pipeline Overview](images/pipelineoverview.png)
+
+When you push to the `master` branch, the pipeline:
+1. Pulls the latest code from GitHub
+2. Installs dependencies (`npm ci`)
+3. Builds the project (`npm run build`)
+4. Synthesizes the CDK stack (`cdk synth`)
+5. Deploys to AWS
+
+This ensures your infrastructure is always in sync with your code repository.
+
 ## Getting Started
 
 ### Prerequisites
